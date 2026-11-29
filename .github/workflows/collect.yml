@@ -20,9 +20,6 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Collect job feeds
@@ -31,5 +28,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  # Publishing is its own job: GitHub Pages sometimes answers "Deployment failed, try again later". It is tried again
+  # after two minutes, and "Re-run failed jobs" repeats only this part, not the whole collection.
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before trying again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 120
+      - id: retry
+        name: Try publishing again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
