@@ -20,6 +20,8 @@ $script:LegalNames = @{
     'Medtronic' = 'Medtronic'; 'MongoDB' = 'MongoDB UK'; 'NVIDIA' = 'NVIDIA'; 'OpenAI' = 'OpenAI UK'; 'Okta' = 'Okta UK'; 'Pinterest' = 'Pinterest UK'
     'Reddit' = 'Reddit UK'; 'Roblox' = 'Roblox UK'; 'Sodexo' = 'Sodexo UK'; 'Accor' = 'Accor UK'; 'Twilio' = 'Twilio UK'; 'Cloudflare' = 'Cloudflare'
     'H&M' = 'H & M Hennes & Mauritz UK'
+    'Baringa' = 'Baringa Partners'; 'Elixirr' = 'Elixirr International'; 'Teneo' = 'Teneo Business Consulting'; 'Capco' = 'Capital Markets Company'
+    'Mintel' = 'Mintel Group'; 'Charles River Associates' = 'CRA International'
 }
 
 function Get-SponsorKey([string]$Name) {

@@ -91,12 +91,12 @@ function Get-PostedFromText([string]$Text) {
     # Workday says "Posted Today", "Posted 5 Days Ago", "Posted 30+ Days Ago"
     if ($Text -match '(?i)today') { return (Get-Date).ToString('yyyy-MM-dd') }
     if ($Text -match '(?i)yesterday') { return (Get-Date).AddDays(-1).ToString('yyyy-MM-dd') }
-    if ($Text -match '(\d+)\+?\s+Days?') { $n = [int]$Matches[1]; if ($Text -match '\+') { $n++ }; return (Get-Date).AddDays(-$n).ToString('yyyy-MM-dd') }
+    if ($Text -match '([0-9]+)\+?\s+Days?') {$n = [int]$Matches[1]; if ($Text -match '\+') { $n++ }; return (Get-Date).AddDays(-$n).ToString('yyyy-MM-dd') }
     return ''
 }
 
 $fieldRx = New-Object Text.RegularExpressions.Regex('field[- ](based|sales|role|marketing)|door[- ]to[- ]door|on the road|territory (sales|manager)|driving licen[cs]e (is )?(required|essential)|travel (of )?([5-9]0|100)\s?%', $opt)
-$yearsRx = New-Object Text.RegularExpressions.Regex('(?<!\d)(\d{1,2})\s*(\+|plus)?\s*(?:-|to|\u2013)?\s*(\d{1,2})?\s*\+?\s*years?(?:\s+of)?[^.]{0,60}?experience', $opt)
+$yearsRx = New-Object Text.RegularExpressions.Regex('(?<![0-9])([0-9]{1,2})\s*(\+|plus)?\s*(?:-|to|\u2013)?\s*([0-9]{1,2})?\s*\+?\s*years?(?:\s+of)?[^.]{0,60}?experience', $opt)   # [0-9], not \d: \d also matches full-width digits that [int] cannot read
 $languageRx = New-Object Text.RegularExpressions.Regex('(?:fluent|fluency|native|proficien(?:t|cy)|business[- ]level)\s+(?:in\s+|level\s+)?(french|german|spanish|italian|dutch|portuguese|arabic|mandarin|chinese|japanese|korean|polish|swedish|hebrew|turkish)|\b(french|german|spanish|italian|dutch|portuguese|arabic|mandarin|japanese|korean|polish|swedish|hebrew|turkish)[- ]speak(?:ing|er)', $opt)
 $visaNoRx = New-Object Text.RegularExpressions.Regex('(unable|not able|cannot|can.t|do not|does not|will not|won.t)\s+(to\s+)?(offer|provide|support)\s+[^.]{0,30}(visa|sponsorship)|without (the need for )?(visa )?sponsorship|no visa sponsorship', $opt)
 $visaYesRx = New-Object Text.RegularExpressions.Regex('visa sponsorship (is )?(available|offered|provided)|we (offer|provide|support)\s+[^.]{0,20}visa sponsorship|relocation and visa', $opt)
