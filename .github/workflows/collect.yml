@@ -25,6 +25,8 @@ jobs:
       - name: Collect job feeds
         shell: pwsh
         run: ./backend/collect.ps1 -Out ./site
+      - name: Add the iPhone and web version of the app
+        run: if [ -f app/www/index.html ]; then cp -r app/www ./site/app; fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
